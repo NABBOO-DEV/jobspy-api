@@ -10,9 +10,11 @@ try:
     dotenv_file = find_dotenv(".env")
     if dotenv_file:
         load_dotenv(dotenv_file)
-    
-    # .env.local is not loaded by default anymore
-    # If you need to load it, do so explicitly in your code
+
+    # Local overrides (not committed to version control)
+    local_dotenv = find_dotenv(".env.local")
+    if local_dotenv:
+        load_dotenv(local_dotenv, override=True)
 except ImportError:
     pass
 
